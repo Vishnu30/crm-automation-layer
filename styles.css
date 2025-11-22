@@ -1,0 +1,65 @@
+/* styles.css — Crypto CRM Automation Layer (final clean version) */
+:root{
+  --bg:#071427; --card:#0c1622; --muted:#9aa4b2; --accent:#00d4ff; --accent2:#7b61ff; --glass: rgba(255,255,255,0.06);
+  --radius:12px; --max-width:1100px; --gap:16px; --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#111827 0,#020617 55%);
+  font-family:var(--font);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+}
+.app-wrap{max-width:var(--max-width);margin:28px auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{width:48px;height:48px;border-radius:10px;background:conic-gradient(from 160deg,var(--accent),var(--accent2),var(--accent));display:grid;place-items:center;font-weight:700}
+.brand h1{margin:0;font-size:18px}
+.small{font-size:12px}
+.muted{color:var(--muted)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-link{border:none;background:transparent;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.nav-link.active{background:var(--glass);color:#e6eef6}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(15,23,42,0.95));padding:18px;border-radius:var(--radius);box-shadow:0 14px 32px rgba(0,0,0,0.6);margin-top:16px;border:1px solid rgba(148,163,184,0.2)}
+.intro h2{margin:0 0 8px 0}
+.kpi-strip{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.kpi{flex:1;min-width:140px;background:rgba(15,23,42,0.9);border-radius:10px;padding:10px 12px;text-align:center}
+.kpi .val{font-weight:700;font-size:18px}
+.kpi .lbl{font-size:11px;color:var(--muted)}
+.layout{display:flex;gap:14px;align-items:flex-start}
+.side{flex:0.9}
+.main{flex:2}
+.recipe-list{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto;padding-right:4px}
+.recipe-card{background:rgba(15,23,42,0.85);border-radius:10px;padding:10px;cursor:pointer;border:1px solid transparent;transition:border 0.15s,background 0.15s}
+.recipe-card:hover{border-color:rgba(148,163,184,0.5);background:rgba(15,23,42,0.98)}
+.recipe-card.active{border-color:var(--accent)}
+.recipe-meta{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);margin-top:4px}
+.badge{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:rgba(15,23,42,0.9);font-size:11px;color:var(--muted)}
+.badge.goal{border:1px solid rgba(34,211,238,0.3)}
+.badge.cat{border:1px solid rgba(129,140,248,0.3)}
+.badge.seg{border:1px solid rgba(248,250,252,0.08)}
+.previewBox{background:rgba(15,23,42,0.9);border-radius:10px;padding:10px 12px;min-height:120px}
+.flow-steps{margin-top:10px;border-left:2px solid rgba(148,163,184,0.35);padding-left:10px}
+.flow-step{margin-bottom:10px;position:relative}
+.flow-step::before{content:'';width:9px;height:9px;border-radius:999px;background:var(--accent);position:absolute;left:-15px;top:4px}
+.flow-step-title{font-weight:600;font-size:13px}
+.flow-step-meta{font-size:11px;color:var(--muted)}
+.flow-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{border-radius:999px;padding:3px 7px;border:1px solid rgba(148,163,184,0.4);font-size:11px;color:var(--muted)}
+h3{margin-top:0}
+label{display:block;font-size:13px;margin-bottom:10px}
+select{width:100%;padding:7px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);background:#020617;color:#e5e7eb;font-size:13px}
+.btn{padding:7px 11px;border-radius:999px;border:1px solid rgba(148,163,184,0.4);background:transparent;color:var(--muted);font-size:13px;cursor:pointer}
+.btn.primary{border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#020617}
+.section{display:none}
+.section.visible{display:block}
+.export-layout{display:flex;gap:14px}
+.code-block{background:#020617;padding:10px 12px;border-radius:10px;font-size:12px;max-height:360px;overflow:auto;border:1px solid rgba(15,23,42,1)}
+.export-main{flex:2}
+.export-side{flex:1}
+.foot{margin-top:8px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(15,23,42,0.9);padding-top:10px}
+@media (max-width:900px){
+  .layout,.export-layout{flex-direction:column}
+  .top{flex-direction:column;align-items:flex-start}
+}

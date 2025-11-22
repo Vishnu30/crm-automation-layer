@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crypto CRM Automation Layer</title>
+  <meta name="description" content="Signal → Segment → Goal → Playbook engine for crypto CRM teams, with overlap detection and intensity scoring." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="mark">⚡</div>
+        <div>
+          <h1>Crypto CRM Automation Layer</h1>
+          <div class="muted small">Signal → Segment → Goal → Playbook</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-section="quick">Quick automations</button>
+        <button class="nav-link" data-section="config">Configurator</button>
+        <button class="nav-link" data-section="export">JSON export</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Quick automations (minimal input, one-click) -->
+      <section id="section-quick" class="section visible">
+        <div class="intro card">
+          <h2>Minimal-input CRM automation layer</h2>
+          <p class="muted">
+            Pick a business goal and tap a ready-made automation. Each recipe maps platform signals to segments, channels and a
+            step-by-step CRM playbook. The layer also calculates channel intensity, flags potential overlaps across flows and exposes
+            a JSON contract your CRM platform can ingest.
+          </p>
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="val" id="kpiRecipes">0</div>
+              <div class="lbl">Prebuilt automations</div>
+            </div>
+            <div class="kpi">
+              <div class="val" id="kpiSignals">0</div>
+              <div class="lbl">Unique signals covered</div>
+            </div>
+            <div class="kpi">
+              <div class="val" id="kpiAvgSteps">0</div>
+              <div class="lbl">Avg. steps per flow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="layout">
+          <aside class="side card">
+            <h3>Filter by goal</h3>
+            <select id="goalFilter">
+              <option value="all">All goals</option>
+            </select>
+
+            <h3 style="margin-top:18px;">Automation library</h3>
+            <div id="recipeList" class="recipe-list"></div>
+          </aside>
+
+          <section class="main card">
+            <div id="recipeDetail">
+              <h3>Select an automation</h3>
+              <p class="muted">Choose a goal & automation from the left to see the full, multi-step CRM playbook here.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Configurator (slightly more control, still mostly auto) -->
+      <section id="section-config" class="section">
+        <div class="card">
+          <h2>Configurator</h2>
+          <p class="muted">
+            Start from a business goal and signal category. The automation layer will suggest the most relevant recipe automatically.
+            You can tweak one or two options; everything else stays auto-generated. The scoring engine uses goal, category, risk
+            appetite and intensity to rank flows.
+          </p>
+
+          <div class="layout">
+            <div class="side">
+              <label>Business goal
+                <select id="cfgGoal"></select>
+              </label>
+
+              <label>Signal category
+                <select id="cfgCategory"></select>
+              </label>
+
+              <label>Risk appetite
+                <select id="cfgRisk">
+                  <option value="standard">Standard</option>
+                  <option value="conservative">Conservative (safety / compliance first)</option>
+                  <option value="aggressive">Aggressive growth (offers / FOMO)</option>
+                </select>
+              </label>
+
+              <button id="btnSuggest" class="btn primary">Suggest automation</button>
+            </div>
+
+            <div class="main">
+              <h3>Suggested next step</h3>
+              <div id="cfgSuggestion" class="previewBox">
+                Choose a goal and category, then click "Suggest automation".
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export section -->
+      <section id="section-export" class="section">
+        <div class="card">
+          <h2>JSON export</h2>
+          <p class="muted">
+            Whatever automation is currently selected becomes an exportable JSON object.
+            This represents the "automation layer" contract that your CRM platform can consume — including channels, steps, KPIs and
+            the computed intensity score and overlap intelligence.
+          </p>
+
+          <div class="export-layout">
+            <div class="export-main">
+              <h3>Current automation JSON</h3>
+              <pre id="exportJson" class="code-block">{}</pre>
+            </div>
+            <div class="export-side">
+              <button id="btnDownloadJson" class="btn primary">Download JSON</button>
+              <p class="muted small">
+                File name pattern: <code>crm_automation_[goal]_[signal].json</code><br/>
+                Shape is platform-agnostic but close to MoEngage / Braze-style campaign objects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot muted small">
+      <span>Static prototype of a crypto CRM automation layer with overlap detection, intensity scoring and smart suggestions.</span>
+      <span>Drop these files into a GitHub repo and enable Pages to host it.</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
